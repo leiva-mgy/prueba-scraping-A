@@ -1,0 +1,69 @@
+GUIA DE USO Y ESTRUCTURA DEL PROYECTO
+=====================================
+
+ESTRUCTURA DEL PROYECTO
+-----------------------
+
+Archivos Principales:
+- main.py: Script principal que ejecuta el proceso de scraping. Mantiene la lógica de alto nivel y flujo del programa.
+- config.py: Configuraciones generales (URLs base, timeouts, etc).
+- browser_factory.py: Se encarga de la creación y configuración del navegador (Playwright).
+- fetcher.py: Maneja la navegación y el control del scroll infinito/paginación.
+- parser.py: Contiene la lógica para extraer datos del HTML (precios, nombres, cuotas, etc).
+- storage.py: Gestiona el guardado de datos en Excel y el estado del progreso.
+- ocr_helper.py: Ayuda para extracción de texto en imágenes (OCR) cuando el texto no es accesible directamente.
+
+Archivos de Datos:
+- categorias.xlsx: Archivo de entrada donde se pueden definir las categorías a procesar.
+- resultados_anonima.xlsx: Archivo de salida donde se guardan los productos extraídos.
+- progress.json: Archivo de control para retomar ejecuciones interrumpidas (guarda URLs ya visitadas).
+- category_status.json: Archivo de control que marca qué categorías ya fueron completadas.
+
+Directorios:
+- debug_archive/: Contiene scripts de utilería, pruebas y depuración que no son necesarios para la ejecución normal.
+
+INSTALACION
+-----------
+Asegúrate de tener un entorno virtual activo y las dependencias instaladas:
+
+    pip install -r requirements.txt
+    playwright install
+
+Nota: Si requieres usar el módulo OCR, revisa INSTALACION_OCR.md.
+
+COMANDOS DISPONIBLES
+--------------------
+
+El script principal se ejecuta desde la terminal con `python main.py [MODO]`.
+
+Modos Disponibles:
+
+1. Modo Prueba Rápida (1 producto TV):
+   > python main.py test1
+
+2. Modo Prueba Pequeña (pocos productos de varias categorías):
+   > python main.py test2
+
+3. Modo Producción / Completo (basado en lógica interna, 5 productos por cat):
+   > python main.py prod
+
+4. Modo Excel (Usa las categorías definidas en categorias.xlsx con límite alto):
+   > python main.py excel
+
+5. Modo Full (Intenta traer todo lo posible con límites muy altos):
+   > python main.py full
+
+6. Reiniciar Progreso (Borra la memoria de lo que ya se scrapeó para empezar de cero):
+   > python main.py reset
+
+FUNCIONALIDADES CLAVE
+---------------------
+- Resumable: El sistema recuerda qué URLs ya visitó (`progress.json`) y qué categorías terminó (`category_status.json`). Si se corta la luz o internet, al volver a correr el comando (ej: `python main.py excel`), retomará donde se quedó.
+- Detección de Ofertas: Captura precio normal y precio de oferta.
+- Cuotas: Extrae información compleja de cuotas (12 cuotas, 18, etc.) incluso interactuando con modales.
+- OCR Fallback: Si no puede leer un precio de cuotas por texto, intenta leerlo visualmente (si está configurado).
+
+ARCHIVOS DE DOCUMENTACION ADICIONAL
+--------------------------------
+- IMPLEMENTACION_OCR.md: Detalles técnicos del OCR.
+- RESUMEN_FINAL.md: Resumen del estado actual del desarrollo.

@@ -1,0 +1,6 @@
+playwright==1.49.1
+pandas==2.2.3
+openpyxl==3.1.5
+# OCR dependencies (optional, for fallback price extraction)
+easyocr>=1.7.0
+Pillow>=10.0.0

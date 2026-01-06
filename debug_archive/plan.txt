@@ -1,0 +1,26 @@
+Estado Actual del Proyecto: INVESTIGACIÓN COMPLETADA
+===================================================
+
+Objetivo: Scraper robusto para La Anónima con medidas anti-detección.
+
+Estructura del Proyecto:
+- config.py: Gestión de proxies y estado.
+- browser_factory.py: Navegador "Stealth" con huellas aleatorias.
+- fetcher.py: Navegación con delays humanos.
+- parser.py: Extracción dinámica de specs (Garantía, Marca).
+- storage.py: Exportación a Excel y persistencia de progreso.
+- main.py: Ejecución y control.
+
+Progreso:
+[x] Investigación de selectores y estructura del sitio.
+[x] Plan de arquitectura con enfoque anti-ban.
+[x] Implementación de la base (config, fetcher, parser, storage).
+[x] Prueba 1: 1 TV (Completada).
+[x] Prueba Extra: 10 TVs (Completada - Financiación OK).
+[/] Prueba 2: Mixto (3 Celulares, 1 Moda).
+[ ] Scraping incremental final.
+
+Cómo recrear:
+1. Instalar dependencias: playwright, playwright-stealth, pandas, openpyxl.
+2. Configurar proxies en .env (opcional).
+3. Ejecutar main.py con flags de test o full.
